@@ -2,9 +2,42 @@
 
 **Run Proton VPN through a Mihomo proxy on Linux.**
 
-Choose a proxy node and a Proton exit from one terminal menu. Tunvoy sends the OpenVPN TCP connection through the proxy. Applications use the Proton VPN exit. You can switch servers, configure NetShield and VPN Accelerator preferences, test the connection and check for software updates on demand.
+Choose a Mihomo node and a Proton VPN server from one terminal menu. Tunvoy routes the OpenVPN TCP connection through the proxy, so applications use the Proton VPN exit address.
 
 [Install](#install-tunvoy) · [User guide](GUIDE.md) · [Recovery and removal](REINSTALL.md) · [Release checks](REVIEW.md)
+
+![Tunvoy overview showing the VPN connection, kill switch, active Mihomo node and Proton profile](docs/screenshots/overview.png)
+
+*The screenshots show sample data, including connection status, speed test results and update availability.*
+
+<details>
+<summary><strong>More screenshots</strong> · Proton servers, Mihomo nodes, speed test and updates</summary>
+
+**Switch Proton servers**
+
+Choose **1** to choose a profile or scan for new OpenVPN files.
+
+![Proton server list with usa.ovpn selected and endpoint counts for each profile](docs/screenshots/proton.png)
+
+**Compare Mihomo nodes**
+
+Choose **8** to compare delays to the proxies. The number in brackets identifies the subscription for each node.
+
+![Mihomo nodes sorted by proxy delay with the Frankfurt node selected](docs/screenshots/proxy.png)
+
+**Test VPN speed**
+
+Choose **10** to measure HTTPS time to first byte, download speed and upload speed through the tunnel.
+
+![VPN speed test showing example response time and transfer rates](docs/screenshots/speed.png)
+
+**Check for updates**
+
+Choose **9 → 1** to check Tunvoy and Mihomo versions before deciding whether to install an update.
+
+![Update check showing both versions and confirming that no packages were installed](docs/screenshots/updates.png)
+
+</details>
 
 ## Before you install
 
