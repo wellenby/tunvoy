@@ -1,0 +1,38 @@
+#!/usr/bin/python3 -I
+import os
+import sys
+from pathlib import Path
+
+if sys.version_info < (3, 10) or not sys.platform.startswith("linux"):
+    raise SystemExit("Tunvoy requires Linux and Python 3.10+")
+if not sys.flags.isolated:
+    raise SystemExit("Run python3 -I ./tunvoy or the executable directly")
+sys.dont_write_bytecode = True
+here = Path(__file__).resolve()
+installed = here == Path('/usr/local/bin/tunvoy')
+base = Path('/usr/local/libexec/tunvoy') if installed else here.parent
+sys.path.insert(0, str(base))
+from tunvoy_core.cli import main
+from tunvoy_core import network
+
+
+def elevate(args):
+    ssh = network.ssh_session() or '--require-ssh' in args
+    if ssh and not os.getenv('SSH_CONNECTION', '').strip():
+        raise SystemExit('SSH_CONNECTION is missing. Run tunvoy from the original LAN SSH shell.')
+    command = ['/usr/bin/sudo']
+    if ssh:
+        command.append('--preserve-env=SSH_CONNECTION')
+    command.extend(['--', '/usr/local/bin/tunvoy'])
+    if ssh and '--require-ssh' not in args:
+        command.append('--require-ssh')
+    try:
+        os.execv(command[0], command + args)
+    except OSError:
+        raise SystemExit('Cannot start sudo. Use the local root console or check /usr/bin/sudo.') from None
+
+
+if (installed and os.geteuid() and sys.stdin.isatty() and sys.stdout.isatty()
+        and not any(arg in ('--help', '-h', '--version') for arg in sys.argv[1:])):
+    elevate(sys.argv[1:])
+raise SystemExit(main())
