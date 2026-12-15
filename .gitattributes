@@ -1,0 +1,15 @@
+* text=auto eol=lf
+*.png binary
+*.webp binary
+*.[oO][vV][pP][nN] export-ignore
+*.key export-ignore
+*.pem export-ignore
+*.crt export-ignore
+*.conf export-ignore
+.env export-ignore
+.env.* export-ignore
+*.log export-ignore
+**/Tunvoy/profiles/** export-ignore
+**/profiles/** export-ignore
+**/backups/** export-ignore
+**/tests/** export-ignore
