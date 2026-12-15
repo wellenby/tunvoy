@@ -4,21 +4,21 @@ Use a trusted release and a test machine with console access. The steps below de
 
 ## Check the release and host
 
-Compare the ZIP's SHA-256 with a digest obtained through an independently trusted channel, if available. Running the ZIP executes its launcher, including when using `--verify`.
+[Save the installer](README.md#download-and-verify) as `~/tunvoy.zip`. Compare the ZIP's SHA-256 with a digest obtained through an independently trusted channel, if available. Running the ZIP executes its launcher, including when using `--verify`.
 
 ```bash
-sha256sum ~/tunvoy-1.11.zip
-python3 -I ~/tunvoy-1.11.zip --verify
-python3 -I ~/tunvoy-1.11.zip --check
+sha256sum ~/tunvoy.zip
+python3 -I ~/tunvoy.zip --verify
+python3 -I ~/tunvoy.zip --check
 ```
 
 The verification step checks the release file list, sizes, checksums and Python syntax without sudo. The host check requests privileges. On an unconfigured host it checks dependencies, networking and the firewall in an isolated network namespace. Missing prerequisites can stop the check. Review the reported issue before proceeding. No live tunnel or SSH recovery test runs at this stage.
 
 ## Check the setup menu
 
-On an unconfigured test host, run `python3 -I ~/tunvoy-1.11.zip`. Confirm that Overview appears before any profile selection. Choose **1** with an empty profile folder and enter a number. Verify that the prompt remains available and offers **D** to copy or **R** to rescan. Use **D** and enter an invalid directory. Confirm that you can correct the entry, return to Overview and read the error with **E**. Use **0** from Overview to start the wizard.
+On an unconfigured test host, run `python3 -I ~/tunvoy.zip`. Confirm that Overview appears before any profile selection. Choose **1** with an empty profile folder and enter a number. Verify that the prompt remains available and offers **D** to copy or **R** to rescan. Use **D** and enter an invalid directory. Confirm that you can correct the entry, return to Overview and read the error with **E**. Use **0** from Overview to start the wizard.
 
-Check that quitting before installation leaves the manager uninstalled on a fresh host. Explicitly copied files should remain in the user folder. Separately, run `python3 -I ~/tunvoy-1.11.zip install` to test installation before guided setup. Verify that declining activation leaves the VPN off.
+Check that quitting before installation leaves the manager uninstalled on a fresh host. Explicitly copied files should remain in the user folder. Separately, run `python3 -I ~/tunvoy.zip install` to test installation before guided setup. Verify that declining activation leaves the VPN off.
 
 ## Language checks
 
@@ -48,11 +48,12 @@ To test a later release from the installed menu, publish a stable release with t
 From a trusted, complete checkout, run the following as a regular user. Keep the distributed files and line endings intact.
 
 ```bash
-python3 -I -B build_release.py
-python3 -I dist/tunvoy-1.11.zip --verify
-sha256sum dist/tunvoy-1.11.zip
+python3 -I -B build_release.py &&
+  asset="dist/tunvoy-$(python3 -I -B . --version).zip" &&
+  python3 -I "$asset" --verify &&
+  sha256sum "$asset"
 ```
 
-The builder checks the module lists, version and checksums. It writes a ZIP with sorted entries and fixed metadata, then prints its digest. To check reproducibility, build again from the same source in a separate directory and compare the two archives byte for byte.
+The builder checks the module lists, version and checksums. It writes a ZIP with sorted entries and fixed metadata, then prints its digest. Keep the generated filename when attaching the ZIP to the matching GitHub release. To check reproducibility, build again from the same source in a separate directory and compare the two archives byte for byte.
 
 For maintainers, `python3 -I -B build_release.py --refresh` updates the embedded checksums and `SHA256SUMS` after intentional, reviewed edits. Inspect those changes and repeat the normal build and verification. Never use `--refresh` to bypass an unexplained mismatch.

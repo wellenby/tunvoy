@@ -8,7 +8,7 @@ Use a local console or direct IPv4 SSH from the same private LAN. Keep a second 
 | --- | --- |
 | The manager is installed and the VPN is unconfigured | Run `tunvoy` for Overview. Choose **0** for guided setup or set the server, login and subscriptions individually before choosing **2**. |
 | An error disappeared after a refresh | Choose **E** on Overview if available. It shows recent errors from the current menu session. For scrolling output reopen the menu with `tunvoy --plain` or launch the ZIP with `--plain`. |
-| A new ZIP opens the configured manager without updating it | Request the update explicitly with `python3 -I ~/tunvoy-1.11.zip install`. Review the version and restart warning before confirming. |
+| A new ZIP opens the configured manager without updating it | After [saving the installer](README.md#download-and-verify) as `~/tunvoy.zip`, request the update with `python3 -I ~/tunvoy.zip install`. Review the version and restart warning before confirming. |
 | Your profiles are missing from the list | Check `~/Tunvoy/profiles` as the account that launched Tunvoy. Use **R** in the wizard or **3 → Scan profile folder** on a configured host. See [adding profiles](GUIDE.md#adding-profiles-later). |
 | A connection check fails | Run `tunvoy status` and `tunvoy check`. Inspect the failed check before choosing **2 · Reconnect**. Check the account credentials, subscriptions and bootstrap DNS if the proxy or VPN cannot connect. |
 | Setup or a change was interrupted | Run `tunvoy recover` or choose **Recover interrupted operation**. During first setup the menu can offer replacement credentials or subscriptions. A retry may restart services and disconnect SSH. |

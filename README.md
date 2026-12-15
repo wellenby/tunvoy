@@ -4,7 +4,7 @@
 
 Choose a proxy node and a Proton exit from one terminal menu. Tunvoy sends the OpenVPN TCP connection through the proxy. Applications use the Proton VPN exit. You can switch servers, configure NetShield and VPN Accelerator preferences, test the connection and check for software updates on demand.
 
-**1.11** · [User guide](GUIDE.md) · [Recovery and removal](REINSTALL.md) · [Release checks](REVIEW.md)
+[Install](#install-tunvoy) · [User guide](GUIDE.md) · [Recovery and removal](REINSTALL.md) · [Release checks](REVIEW.md)
 
 ## Before you install
 
@@ -17,22 +17,26 @@ Start on a spare host or a full Linux VM with TUN and network namespaces. Valida
 
 ## Install Tunvoy
 
-### 1. Download and verify
+### Download and verify
 
-Open **Releases** and save **Assets → `tunvoy-1.11.zip`** in your Linux home directory. Leave the file zipped. Use only a trusted release. If an independently trusted SHA-256 digest is available, compare it with the output of `sha256sum ~/tunvoy-1.11.zip` before running the file.
+1. Open **Releases** on the Tunvoy repository page and choose the release marked **Latest**.
+2. Under **Assets**, download the ZIP whose name starts with `tunvoy-`. GitHub’s **Source code** archives are for building from source.
+3. Save the installer in your Linux home directory as **`tunvoy.zip`**. Leave it zipped. The commands below use this local name for every release.
 
-The launcher checks the archive contents automatically. To run just the integrity check without sudo, use the command below. A checksum inside a package cannot establish who published it.
+Use only a trusted release. If you have an independently trusted SHA-256 digest, compare it with the output of `sha256sum ~/tunvoy.zip` before running the installer.
+
+The launcher checks the archive automatically. You can also run the check without sudo. This executes the launcher and checks file integrity. It cannot verify the publisher’s identity.
 
 ```bash
-python3 -I ~/tunvoy-1.11.zip --verify
+python3 -I ~/tunvoy.zip --verify
 ```
 
-### 2. Open the menu
+### Open the menu
 
 Run as your regular user from a local console or the original direct LAN SSH session.
 
 ```bash
-python3 -I ~/tunvoy-1.11.zip
+python3 -I ~/tunvoy.zip
 ```
 
 The launcher requests sudo when needed and preserves SSH connection details. **Overview** opens first. Opening the menu alone leaves the manager files and network settings unchanged.
@@ -40,11 +44,9 @@ The launcher requests sudo when needed and preserves SSH connection details. **O
 - **Language.** Press **L** in Overview and select **1** for English or **2** for Russian. You can switch languages at any time from Overview without losing the draft or restarting the VPN. See [language settings](GUIDE.md#language).
 - **Guided setup.** Choose **0** to start or resume the wizard.
 - **Manual setup.** Choose **1** for a server, **3** for your OpenVPN login and **4 → 1** for subscriptions. You can enter these in any order. Use **7** for Proton VPN settings and **5** for event logs. Choose **2** when ready to review.
-- **Install first.** To check requirements and install the manager before entering your details, run `python3 -I ~/tunvoy-1.11.zip install`. First choose a language. On an unconfigured host this opens guided setup after installation.
+- **Install first.** To check requirements and install the manager before entering your details, run `python3 -I ~/tunvoy.zip install`. First choose a language. On an unconfigured host this opens guided setup after installation.
 
-If the VPN is already configured, opening the ZIP launches the verified installed manager. To upgrade from an older build without a release source, run `python3 -I ~/tunvoy-1.11.zip install`. For subsequent updates, choose [**9 · Updates → 1 · Check for updates**](GUIDE.md#software-updates). The release already identifies the project on GitHub. A configured update can restart the VPN. See [installation options](GUIDE.md#installation-options) for other commands.
-
-### 3. Connect with your own profiles
+### Connect with your own profiles
 
 Have your [Proton VPN profiles](https://protonvpn.com/support/vpn-config-download) ready in Linux OpenVPN **TCP** format. The server screen prepares `~/Tunvoy/profiles` in your home directory.
 
@@ -58,7 +60,7 @@ Tunvoy leaves the originals in place and stores working copies in `/etc/tunvoy/o
 
 No VPN profiles, account credentials or subscription links are supplied. Keep your private files outside the source directory.
 
-### 4. Check the connection
+### Check the connection
 
 ```bash
 tunvoy check
@@ -92,5 +94,19 @@ tunvoy
 Run `tunvoy proton` to open [Proton VPN settings](GUIDE.md#proton-vpn-settings) directly. Choose **1–3** for NetShield and **4 · On** or **5 · Off** for VPN Accelerator. Press **Enter** to review your changes. These are login preferences. OpenVPN cannot verify the server-side state.
 
 Exiting the menu leaves the services running. Read [how node selection works](GUIDE.md#when-the-proxy-changes) or [troubleshoot an existing installation](REINSTALL.md).
+
+## Updates
+
+On a configured host, open **9 · Updates → 1 · Check for updates**. Tunvoy checks the latest stable release on GitHub when you ask. Review the proposed update before you approve it. Updating can restart the VPN.
+
+If your installed manager has no update source, [download and verify the latest installer](#download-and-verify) and run the command below. Opening the ZIP without `install` on a configured host launches the installed manager.
+
+```bash
+python3 -I ~/tunvoy.zip install
+```
+
+If you choose **Install from home folder** inside the [Updates menu](GUIDE.md#software-updates), keep the exact filename shown there.
+
+## Build from source
 
 To build the release asset from a clean checkout, follow the [build instructions](REVIEW.md#build-the-release-archive).

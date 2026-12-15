@@ -4,7 +4,7 @@
 
 ## Main menu
 
-For a new installation, open **Overview** with `python3 -I ~/tunvoy-1.11.zip`. See [installation options](#installation-options) for the other entry points. Once the manager is installed, use the following command from the local console or the original direct LAN SSH shell.
+For a new installation, [download the installer](README.md#download-and-verify) as `~/tunvoy.zip` and open **Overview** with `python3 -I ~/tunvoy.zip`. See [installation options](#installation-options) for the other entry points. Once the manager is installed, use the following command from the local console or the original direct LAN SSH shell.
 
 ```bash
 tunvoy
@@ -46,7 +46,7 @@ The default is English. Press **L** at the main menu, choose **1** for English o
 
 An interactive ZIP `install` offers the same choice before checking requirements. Cancelling at that prompt stops installation. Explicit choices are saved per account in `~/Tunvoy/language`, separate from VPN settings. Choosing a language may create `~/Tunvoy` before installation. The choice survives updates, removal and a later decision to cancel setup. If Tunvoy cannot safely save the preference, it reports the problem and uses the choice for the current session.
 
-Use `python3 -I ~/tunvoy-1.11.zip --lang ru` or `tunvoy --lang en` to override the language for one run. Supply the option before a command such as `tunvoy --lang ru check`. With a language override, installation skips the language prompt. The flags `--verify`, `--check` and `--no-menu` also skip the prompt. Output from external tools, system services and saved diagnostic events may remain in English.
+Use `python3 -I ~/tunvoy.zip --lang ru` or `tunvoy --lang en` to override the language for one run. Supply the option before a command such as `tunvoy --lang ru check`. With a language override, installation skips the language prompt. The flags `--verify`, `--check` and `--no-menu` also skip the prompt. Output from external tools, system services and saved diagnostic events may remain in English.
 
 When an older configured manager opens from a new ZIP, its menus still belong to the installed version. Run the ZIP with `install` to review the update. Keep a local console and a second direct LAN session available during the restart.
 
@@ -169,16 +169,16 @@ If uninstall stops after confirmation, keep the host running. Resolve the report
 
 ## Installation options
 
-Save the trusted release asset as `~/tunvoy-1.11.zip`. Start it as your regular user from a local console or a direct IPv4 SSH session on the same private LAN. The launcher checks the release contents before requesting sudo. Only run a ZIP from a trusted publisher. Python executes the launcher even for `--verify`.
+For the commands below, [save the installer](README.md#download-and-verify) as `~/tunvoy.zip`. The [Updates menu](#software-updates) uses the original filename for local updates. Start it as your regular user from a local console or a direct IPv4 SSH session on the same private LAN. The launcher checks the release contents before requesting sudo. Only run a ZIP from a trusted publisher. Python executes the launcher even for `--verify`.
 
 | Command | Effect |
 | --- | --- |
-| `python3 -I ~/tunvoy-1.11.zip` | Open Overview. Choose **0** for the wizard or configure individual items. On a configured host the ZIP opens the verified installed manager. |
-| `python3 -I ~/tunvoy-1.11.zip install` | Choose a language, check requirements and offer to install or update. On an unconfigured host, continue into guided setup. On a configured host, open the installed manager after the checks or update. |
-| `python3 -I ~/tunvoy-1.11.zip --verify` | Check the archive contents, checksums and application syntax without sudo. |
-| `python3 -I ~/tunvoy-1.11.zip --check` | Check the host without installing software or restarting the VPN. |
-| `python3 -I ~/tunvoy-1.11.zip --plain` | Open the menu with scrolling output and no screen control sequences. You can also add `--plain` to `install`. |
-| `python3 -I ~/tunvoy-1.11.zip --no-menu` | Install or update, then return to the shell. On a new host the VPN stays off. Open `tunvoy` when ready. |
+| `python3 -I ~/tunvoy.zip` | Open Overview. Choose **0** for the wizard or configure individual items. On a configured host the ZIP opens the verified installed manager. |
+| `python3 -I ~/tunvoy.zip install` | Choose a language, check requirements and offer to install or update. On an unconfigured host, continue into guided setup. On a configured host, open the installed manager after the checks or update. |
+| `python3 -I ~/tunvoy.zip --verify` | Check the archive contents, checksums and application syntax without sudo. |
+| `python3 -I ~/tunvoy.zip --check` | Check the host without installing software or restarting the VPN. |
+| `python3 -I ~/tunvoy.zip --plain` | Open the menu with scrolling output and no screen control sequences. You can also add `--plain` to `install`. |
+| `python3 -I ~/tunvoy.zip --no-menu` | Install or update, then return to the shell. On a new host the VPN stays off. Open `tunvoy` when ready. |
 
 Use `--verify` and `--check` separately, without `install`. Installation and updates require an interactive terminal even with `--no-menu`. Updating a recognized unconfigured manager replaces its program files and keeps profiles intact. A configured update creates a private backup, keeps settings and restarts the VPN after confirmation. Close other Tunvoy menus before an update. Opening a ZIP without a command on a configured host leaves the installed version in place.
 
