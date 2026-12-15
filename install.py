@@ -14,8 +14,10 @@ import sys
 import tempfile
 
 
-VERSION = '1.12'
+VERSION = '1.13'
 PREVIOUS = {
+    '664476faac6059217915aeb083f6f5d1ce7bcac0f7162d7fb36dc73cf02e39d6': '1.12',
+    '12a9ca586e889f59e11c1a02cdb28dad8ea8a9b41eb887b0120792a164a69195': '1.11',
     '340f57a50590d9e9f3762253f50b8671419a2ff71dc44c8c1d4c529b58fe70b2': '1.10',
     '32db4d3b474300d78e09ee3ffb435520b89c5619dbace122bc173d0b34400727': '1.9',
     '32ad65ef58d7158431f9a760a9a32ca917dce93f21007237adce58338e3d4728': '1.8',
@@ -30,7 +32,7 @@ MODULES = (
     'nodes', 'updates', 'performance', 'releases', 'proton',
 )
 RUNTIME = ('tunvoy',) + tuple('tunvoy_core/' + name + '.py' for name in MODULES)
-PAYLOAD = '664476faac6059217915aeb083f6f5d1ce7bcac0f7162d7fb36dc73cf02e39d6'
+PAYLOAD = 'eaa5d7b6d8a271c48e3504d8284990495be004e44e54a53c344dd0d62d61a15e'
 ENV = {'HOME': '/root', 'LANG': 'C.UTF-8', 'LC_ALL': 'C.UTF-8',
        'PATH': '/usr/sbin:/usr/bin:/sbin:/bin:/usr/local/sbin:/usr/local/bin'}
 PYTHON = '/usr/bin/python3'

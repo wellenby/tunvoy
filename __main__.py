@@ -1,6 +1,6 @@
 import sys
 
-VERSION = '1.12'
+VERSION = '1.13'
 ARCHIVE_NAME = f'tunvoy-{VERSION}.zip'
 
 
@@ -39,7 +39,7 @@ import tempfile
 import zipfile
 
 
-PROGRAM_SHA256 = 'af03ba6ae69aaa62c00f50a0c75968eb7e58d68c6bcda2ff3a8c06e8992cacc9'
+PROGRAM_SHA256 = '4e8361b82ecc34f3148d77dc34034abc82c93c381d102c9b53769266c7aed415'
 MODULES = (
     '__init__', 'audit', 'cli', 'common', 'connect', 'dns', 'eventlog', 'first_run',
     'host', 'installer', 'mihomo', 'network', 'profiles', 'remove_account',
