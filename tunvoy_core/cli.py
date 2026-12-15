@@ -1376,12 +1376,13 @@ def choose(actions, *, home=False):
                 print()
             if screen.height >= 20:
                 screen.rule()
-            commands = [('R', c.tr('Refresh', 'Обновить')), ('L', 'Language / Язык')]
+            commands = [('R', c.tr('Refresh screen', 'Обновить экран')), ('L', 'Language / Язык')]
             if screen.problems:
                 commands.append(('E', c.tr('Errors', 'Ошибки')))
             commands.append(('Q', c.tr('Exit', 'Выход')))
-            gap = '    ' if screen.width >= 70 else '  '
-            if screen.width < 64:
+            labels = 2 + sum(len(text) + 5 for _, text in commands)
+            gap = '    ' if labels + 4 * (len(commands) - 1) < screen.width else '  '
+            if labels + len(gap) * (len(commands) - 1) >= screen.width:
                 commands[1] = 'L', 'EN / RU'
             length = 0
             for key, text in commands:
@@ -1394,7 +1395,7 @@ def choose(actions, *, home=False):
                 length += len(prefix) + size
             print()
         else:
-            print(c.tr('  R  Refresh', '  R  Обновить'))
+            print(c.tr('  R  Refresh screen', '  R  Обновить экран'))
             print('  L  Language / Язык')
             if screen.problems:
                 print(c.tr('  E  Recent errors', '  E  Последние ошибки'))
